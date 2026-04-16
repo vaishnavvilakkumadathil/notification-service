@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package notification;
+
+option java_multiple_files = true;
+option java_package = "com.booking.notification.grpc";
+option java_outer_classname = "NotificationProto";
+
+service NotificationService {
+  rpc CreateNotification(CreateNotificationRequest) returns (CreateNotificationResponse);
+  rpc GetNotificationById(GetNotificationByIdRequest) returns (GetNotificationByIdResponse);
+  rpc GetNotificationsByUserId(GetNotificationsByUserIdRequest) returns (GetNotificationsByUserIdResponse);
+}
+
+message CreateNotificationRequest {
+  string user_id = 1;
+  string message = 2;
+  string notification_type = 3;
+  string related_entity_id = 4;
+  string ip_address = 5;
+}
+
+message CreateNotificationResponse {
+  string notification_id = 1;
+  bool sent = 2;
+  string country = 3;
+}
+
+message GetNotificationByIdRequest {
+  string notification_id = 1;
+}
+
+message GetNotificationByIdResponse {
+  string notification_id = 1;
+  string user_id = 2;
+  string message = 3;
+  string notification_type = 4;
+  string country = 5;
+  bool sent = 6;
+  string created_at = 7;
+}
+
+message GetNotificationsByUserIdRequest {
+  string user_id = 1;
+}
+
+message GetNotificationsByUserIdResponse {
+  repeated GetNotificationByIdResponse notifications = 1;
+}
